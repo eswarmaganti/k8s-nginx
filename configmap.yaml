@@ -35,7 +35,7 @@ data:
         <title>Nginx</title>
       </head>
       <body>
-        <h1>Welcome to the world of DevOps</h1>
-        <h2>This site is a deployed using Nginx & Kubernetes</h2>
+        <h1 align="center">Welcome to the world of DevOps</h1>
+        <h2 align="center">This site is a deployed using Nginx & Kubernetes</h2>
       </body>
     </html>
