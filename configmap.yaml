@@ -10,16 +10,6 @@ data:
       server {
         listen 80;
         listen [::]:80;
-        return 301 https://$host$request_uri;
-      }
-
-      server {
-        listen 443 ssl http2;
-
-        ssl_certificate /etc/nginx/ssl/tls.crt;
-        ssl_certificate_key /etc/nginx/ssl/tls.key;
-        
-        ssl_protocols TLSv1.2 TLSv1.3;
         
         root /usr/share/nginx/html;
         index index.html index.htm;
@@ -29,3 +19,23 @@ data:
         }
       }
     }
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: static-webpage
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Nginx</title>
+      </head>
+      <body>
+        <h1>Welcome to the world of DevOps</h1>
+        <h2>This site is a deployed using Nginx & Kubernetes</h2>
+      </body>
+    </html>

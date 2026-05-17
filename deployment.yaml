@@ -23,34 +23,34 @@ spec:
             - mountPath: /etc/nginx/
               name: config
               readOnly: true
-            - mountPath: /etc/nginx/ssl
-              name: tls
+            - mountPath: /usr/share/nginx/html
+              name: webpage
               readOnly: true
           resources:
             requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
               cpu: 300m
               memory: 256Mi
-            limits:
-              cpu: 500m
-              memory: 512Mi
           readinessProbe:
             httpGet:
-              port: 443
+              port: 80
               path: /index.html
-              scheme: HTTPS
+              scheme: HTTP
             initialDelaySeconds: 10
             periodSeconds: 5
           livenessProbe:
             httpGet:
-              port: 443
+              port: 80
               path: /index.html
-              scheme: HTTPS
+              scheme: HTTP
             periodSeconds: 30
             timeoutSeconds: 20
       volumes:
         - name: config
           configMap:
             name: nginx-config
-        - name: tls
-          secret:
-            secretName: nginx-tls-secret
+        - name: webpage
+          configMap:
+            name: static-webpage
